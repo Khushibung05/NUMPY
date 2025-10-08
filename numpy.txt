@@ -1,0 +1,175 @@
+You are working as a Data Engineer for a smart agriculture startup that collects sensor data from multiple greenhouses.
+
+Each greenhouse has sensors that record temperature (°C) readings at different times of the day.
+You received the following data:
+Your tasks are:
+Create NumPy arrays
+Create a 2D NumPy array named temp_data to represent the temperature readings from both greenhouses.
+Print the array.
+Check array properties
+Print the shape, size, data type, and number of dimensions of temp_data.
+Add a third greenhouse
+The third greenhouse (GH3) records [21, 23, 22].
+Create a new array updated_temp_data that includes all three greenhouses.
+Generate supporting data
+Create a zeros array (2×3) called sensor_error_flags to represent whether there were any sensor errors (0 means no error).
+Create an identity matrix of size 3×3 named greenhouse_identity to uniquely identify each greenhouse.
+Display all arrays
+Print updated_temp_data, sensor_error_flags, and greenhouse_identity.
+ 
+Indexing and Slicing:
+You are working as a Data Analyst at a fruit distribution company.
+
+The company stores the number of fruit boxes shipped per day (for 1 week) in a 2D NumPy array where:
+Each row represents a type of fruit.
+Each column represents a day of the week (Mon–Sun).
+
+ 
+Your Tasks
+Create the 2D NumPy array
+
+Create an array named shipments using the above data.
+Access single elements (Indexing):
+Get the number of Apples shipped on Wednesday.
+Get the number of Oranges shipped on Sunday.
+Access multiple elements (Slicing):
+Extract all the weekday shipments (Mon–Fri) for all fruits.
+Extract only the weekend shipments (Sat & Sun).
+Extract the shipments of Apples from Wednesday to Saturday.
+Bonus (Practice thinking):
+Replace the Saturday shipment of Apples (currently 80) with 100 using indexing.
+ 
+1. Arithmetic ufuncs
+Operate element-wise on arrays.
+np.add(x, y)
+np.subtract(x, y)
+np.multiply(x, y)
+np.divide(x, y)
+np.power(x, y)
+np.mod(x, y)
+🔹 2. Exponential and Logarithmic ufuncs
+(You already covered these)
+np.exp(x)
+np.log(x)
+np.log10(x)
+np.log2(x)
+np.expm1(x)    # exp(x) - 1 
+🔹 3. Trigonometric ufuncs
+np.sin(x)
+np.cos(x)
+np.tan(x)
+np.arcsin(x)
+np.arccos(x)
+np.arctan(x)
+np.degrees(x)
+np.radians(x)
+🔹 4. Rounding ufuncs
+np.round(x)
+np.floor(x)
+np.ceil(x)
+np.trunc(x)
+🔹 5. Statistical ufuncs
+(Operate along an axis or entire array)
+np.min(x)
+np.max(x)
+np.mean(x)
+np.std(x)
+np.var(x)
+np.sum(x)
+np.prod(x)
+🔹 6. Logical ufuncs
+np.logical_and(x, y)
+np.logical_or(x, y)
+np.logical_not(x)
+np.logical_xor(x, y)
+🔹 7. Comparison ufuncs
+(Return Boolean arrays)
+np.greater(x, y)
+np.less(x, y)
+np.equal(x, y)
+np.not_equal(x, y)
+np.greater_equal(x, y)
+np.less_equal(x, y)
+🔹 8. Bitwise ufuncs
+(Operate on integers)
+np.bitwise_and(x, y)
+np.bitwise_or(x, y)
+np.bitwise_xor(x, y)
+np.invert(x)
+ 
+You are a data engineer at a renewable-energy company that runs 3 solar farms.
+
+Each farm has 4 solar panels, and each panel reports hourly energy production (kWh) for 3 hours during a test window.
+ 
+Given data (raw)
+Create arrays from these values:
+production — shape (3 farms × 4 panels × 3 hours) represented as a 2D array per farm (you can stack/create as shown in tasks).
+Farm A panels (rows = panels, cols = hours):
+
+ 
+Tasks
+Create arrays
+Create three 2D NumPy arrays farmA, farmB, farmC (each shape (4,3)).
+Stack them into a single 3D array production_all of shape (3, 4, 3).
+Array attributes
+Print the .shape, .size, .dtype, and .ndim of production_all.
+Per-farm totals (arithmetic & aggregation)
+Use aggregation ufuncs to compute the total energy per farm (sum across panels & hours) → total_per_farm (shape (3,)).
+Compute mean, std, and var per farm.
+Per-hour matrix multiplication idea (matrix op)
+For a quick weighted estimate, create a hour_weights row vector of shape (3,) = [0.5, 1.0, 0.75] (weights for hour1, hour2, hour3).
+Compute weighted_per_panel by performing a dot product between each farm's panel-row and hour_weights to get per-panel weighted energy. (Use np.dot / matrix multiplication appropriately.)
+Broadcasting adjustments
+The operator notices a fixed calibration offset of +0.5 kWh for all panels in Farm B. Use broadcasting to add this offset to Farm B data inside production_all (without recreating whole array manually).
+Element-wise arithmetic (ufuncs: add/sub/mul/div/power/mod)
+Compute a normalized version where you:
+subtract the per-farm mean (use broadcasting),
+divide by the per-farm std (broadcasting) — i.e., z-score normalize each farm's panel-hour readings.
+Apply many ufuncs (use the ufuncs listed previously)
+
+Apply the following element-wise operations (create variables for each) on the normalized data (or a copy) and show the resulting arrays (or summaries — shape/dtype/first row) where appropriate:
+Exponential family: np.exp, np.expm1, np.log (note: handle non-positive inputs if needed), np.log10, np.log2.
+Trigonometric: np.sin, np.cos, np.tan, np.arcsin, np.arccos, np.arctan, plus np.degrees, np.radians applied appropriately.
+Rounding: np.round, np.floor, np.ceil, np.trunc.
+Comparison & logical ufuncs: create a boolean mask high_output = production_all > 20 and apply np.logical_and, np.logical_or, np.logical_not, np.logical_xor combining masks (e.g., high_output and even_hours_mask). Also use comparison ufuncs like np.greater_equal, np.less.
+Bitwise ufuncs (on integer arrays): create an integer array alerts = np.array([[1,0,1],[0,0,1],[1,1,0],[0,1,0]]) for each farm (shape match required) — then apply np.bitwise_and, np.bitwise_or, np.invert where sensible.
+Arithmetic ufuncs again: np.add, np.subtract, np.multiply, np.divide, np.power, np.mod.
+Aggregations over ufunc outputs: e.g., np.sum(np.exp(...)), np.mean(np.sin(...)).
+Broadcast-based summary table
+Use broadcasting to compute a (3,4) array panel_totals_per_farm = total per panel (sum across hours for each panel), and then compute a (3,) boolean needs_maintenance saying True if any panel in that farm has total < 40. Use np.min, np.max, np.any, np.all.
+Final KPIs (aggregation)
+Compute:
+overall_total (sum of all farms),
+peak_hour value (max across hours) and which farm & panel produced it (use np.argmax with careful unraveling),
+average_per_panel across all farms.
+
+ 
+TasksArray Creation
+Create a 1D array of numbers from 10 to 50.
+Create a 3x3 array of random numbers between 0 and 1.
+Array Attributes
+Find the shape, size, and data type of the array you created in the previous task.
+Basic Operations
+Add 5 to every element of a 1D array.
+Multiply two 2D arrays element-wise.
+Indexing and Slicing
+Create a 5x5 array of integers from 1 to 25. Extract:
+The first row.
+The last column.
+A subarray of the first three rows and first two columns.
+Aggregation
+Create a 10-element array of random integers between 10 and 100. Find:
+The maximum value.
+The minimum value.
+The mean and standard deviation.
+Reshaping
+Convert a 1D array of numbers from 1 to 12 into a 3x4 matrix.
+Broadcasting
+Create a 3x3 matrix of ones. Add a 1D array [1, 2, 3] to each row.
+Filtering
+Create a 1D array of random integers between 1 and 50. Extract all elements that are divisible by 5.
+Matrix Multiplication
+Create two 2x2 matrices and perform matrix multiplication.
+Advanced Indexing
+Given a 4x4 array, use fancy indexing to extract the diagonal elements.
+ 
